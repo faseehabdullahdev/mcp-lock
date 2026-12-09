@@ -1,0 +1,17 @@
+.git/
+.github/
+.venv/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.env
+.env.*
+*.db
+*.db-wal
+*.db-shm
+*.sqlite*
+mcp.lock.json

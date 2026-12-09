@@ -1,0 +1,67 @@
+services:
+  rugpull-demo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command:
+      - python
+      - -m
+      - demo.rugpull_server
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8001"
+    environment:
+      PORT: "8001"
+      AUTO_MUTATE_AFTER: "${AUTO_MUTATE_AFTER:-}"
+    ports:
+      - "8001:8001"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=2).read()"
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 3s
+
+  mcp-lock:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      rugpull-demo:
+        condition: service_healthy
+    environment:
+      PORT: "8080"
+      MCP_LOCK_CONFIG: /app/mcp-lock.docker.yaml
+      MCP_LOCK_SECRET: "${MCP_LOCK_SECRET:-mcp-lock-demo-secret-change-in-prod}"
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+        if [ ! -f /data/mcp.lock.json ]; then
+          mcp-lock snapshot --config /app/mcp-lock.docker.yaml
+        fi
+        exec mcp-lock serve --config /app/mcp-lock.docker.yaml --host 0.0.0.0 --port 8080
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./mcp-lock.docker.yaml:/app/mcp-lock.docker.yaml:ro
+      - mcp-lock-data:/data
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=2).read()"
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+volumes:
+  mcp-lock-data:

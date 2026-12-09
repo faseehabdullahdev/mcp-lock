@@ -1,0 +1,10 @@
+policy_mode: strict
+sqlite_path: mcp_lock.db
+lockfile_path: mcp.lock.json
+signing_secret_env: MCP_LOCK_SECRET
+
+servers:
+  weather:
+    url: http://127.0.0.1:8001/mcp
+    timeout_seconds: 30.0
+    enabled: true
