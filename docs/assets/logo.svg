@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#090D16" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="24" y1="18" x2="96" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1AEBFF" />
+      <stop offset="100%" stop-color="#2B7FFF" />
+    </linearGradient>
+    <linearGradient id="softGlow" x1="60" y1="22" x2="60" y2="98" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1AEBFF" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#2B7FFF" stop-opacity="0.06" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer rounded badge -->
+  <rect x="4" y="4" width="112" height="112" rx="26" fill="url(#bgGrad)" stroke="#1E293B" stroke-width="2" />
+
+  <!-- Subtle inner grid accent -->
+  <circle cx="60" cy="60" r="42" stroke="#1E293B" stroke-width="1" stroke-dasharray="3 4" />
+
+  <!-- Geometric cryptographic shield -->
+  <path
+    d="M60 20 L90 32 V58 C90 77.5 76.8 92.2 60 99 C43.2 92.2 30 77.5 30 58 V32 L60 20 Z"
+    fill="url(#softGlow)"
+    stroke="url(#accentGrad)"
+    stroke-width="3.2"
+    stroke-linejoin="round"
+  />
+
+  <!-- Padlock shackle -->
+  <path
+    d="M49 54 V46 C49 39.9 53.9 35 60 35 C66.1 35 71 39.9 71 46 V54"
+    stroke="url(#accentGrad)"
+    stroke-width="3.4"
+    stroke-linecap="round"
+  />
+
+  <!-- Padlock body -->
+  <rect
+    x="44"
+    y="53"
+    width="32"
+    height="24"
+    rx="5"
+    fill="#0F172A"
+    stroke="url(#accentGrad)"
+    stroke-width="3"
+  />
+
+  <!-- Keyhole -->
+  <circle cx="60" cy="63" r="3.2" fill="#1AEBFF" />
+  <path d="M60 66 V71" stroke="#1AEBFF" stroke-width="2.6" stroke-linecap="round" />
+</svg>
